@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart — Smart Irrigation Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="auth-body">
+
+  <div class="auth-topbar">
+    <a href="contact.html" class="lang-pill" style="text-decoration: none; font-weight: 600;">
+      <span>📞</span>
+      <span data-i18n="nav_contact">Contact Us</span>
+    </a>
+    <div class="lang-pill">
+      <span>🌐</span>
+      <select class="lang-selector" aria-label="Select Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="mr">मराठी (Marathi)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="es">Español (Spanish)</option>
+      </select>
+    </div>
+  </div>
+
+  <main class="auth-wrapper">
+    <section class="auth-hero">
+      <div>
+        <div class="auth-brand">
+          <div class="auth-brand-badge">🌱</div>
+          <span data-i18n="brand">AgriSmart</span>
+        </div>
+        <h1 data-i18n="hero_title">Precision Smart Irrigation for Every Field</h1>
+        <p data-i18n="hero_desc">Monitor soil moisture in real time, automate pump valves, save groundwater, and talk to
+          your farm AI &amp; advisors in your own language.</p>
+      </div>
+
+      <div class="auth-highlights">
+        <div class="auth-highlight-item">
+          <span>💧</span>
+          <span data-i18n="hero_feat_1">Live soil, weather &amp; solar pump telemetry</span>
+        </div>
+        <div class="auth-highlight-item">
+          <span>🎙️</span>
+          <span data-i18n="hero_feat_2">Multilingual voice messenger &amp; hands-free commands</span>
+        </div>
+        <div class="auth-highlight-item">
+          <span>📊</span>
+          <span data-i18n="hero_feat_3">AI rain-skip, fertigation &amp; usage analytics</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" data-i18n="tab_login">Login</button>
+        <button type="button" class="auth-tab" id="tabRegister" data-i18n="tab_register">Register</button>
+      </div>
+
+      <h2 id="authHeading" data-i18n="login_heading">Farmer Login</h2>
+      <p class="auth-subtitle" id="authSubtitle" data-i18n="login_sub">Access your smart irrigation control center</p>
+      http
+      <form id="authForm">
+        <div id="registerFields" style="display: none;">
+          <div class="form-group">
+            <label for="name" data-i18n="label_name">Farmer Name</label>
+            <input id="name" class="form-control" type="text" placeholder="e.g. Rajesh Patel">
+          </div>
+          <div class="form-group">
+            <label for="farm" data-i18n="label_farm">Farm / Village Name</label>
+            <input id="farm" class="form-control" type="text" placeholder="e.g. Green Valley Plot 4">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" data-i18n="label_email">Email Address</label>
+          <input id="email" class="form-control" type="email" placeholder="farmer@agrismart.io" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password" data-i18n="label_password">Password</label>
+          <input id="password" class="form-control" type="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn" data-i18n="btn_login">Login to
+          Dashboard</button>
+      </form>
+
+      <p id="message" class="auth-message"></p>
+
+      <div class="auth-divider"><span data-i18n="or_text">OR</span></div>
+
+      <button type="button" class="btn btn-secondary btn-block" id="demoBtn">
+        <span>⚡</span>
+        <span data-i18n="btn_demo">Quick Demo Login</span>
+      </button>
+    </section>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script>
+    let mode = "login";
+
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const registerFields = document.getElementById("registerFields");
+    const authHeading = document.getElementById("authHeading");
+    const authSubtitle = document.getElementById("authSubtitle");
+    const submitBtn = document.getElementById("submitBtn");
+    const msgEl = document.getElementById("message");
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      msgEl.textContent = "";
+      msgEl.className = "auth-message";
+
+      const isReg = mode === "register";
+      tabLogin.classList.toggle("active", !isReg);
+      tabRegister.classList.toggle("active", isReg);
+      registerFields.style.display = isReg ? "block" : "none";
+
+      authHeading.setAttribute("data-i18n", isReg ? "reg_heading" : "login_heading");
+      authSubtitle.setAttribute("data-i18n", isReg ? "reg_sub" : "login_sub");
+      submitBtn.setAttribute("data-i18n", isReg ? "btn_register" : "btn_login");
+      applyTranslations();
+    }
+
+    tabLogin.addEventListener("click", () => setMode("login"));
+    tabRegister.addEventListener("click", () => setMode("register"));
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (mode === "register") {
+        const name = document.getElementById("name").value.trim();
+        const farm = document.getElementById("farm").value.trim() || "Smart Farm";
+        if (!name || !email || !password) {
+          msgEl.textContent = t("err_fill_all");
+          msgEl.className = "auth-message error";
+          return;
+        }
+        localStorage.setItem("farmer", JSON.stringify({ name, farm, email, password }));
+        msgEl.textContent = t("msg_reg_ok");
+        msgEl.className = "auth-message success";
+        setTimeout(() => setMode("login"), 900);
+        return;
+      }
+
+      const user = JSON.parse(localStorage.getItem("farmer") || "null");
+      if (user && user.email === email && user.password === password) {
+        sessionStorage.setItem("loggedIn", "yes");
+        window.location.href = "dashboard.html";
+      } else {
+        msgEl.textContent = t("err_not_found");
+        msgEl.className = "auth-message error";
+      }
+    });
+
+    document.getElementById("demoBtn").addEventListener("click", () => {
+      const existing = JSON.parse(localStorage.getItem("farmer") || "null");
+      if (!existing) {
+        localStorage.setItem("farmer", JSON.stringify({
+          name: "Aarav Verma",
+          farm: "Green Valley Plot 4",
+          email: "demo@agrismart.io",
+          password: "demo"
+        }));
+      }
+      sessionStorage.setItem("loggedIn", "yes");
+      window.location.href = "dashboard.html";
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart — Farm Overview &amp; Feedback</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span>🌱</span>
+        <span data-i18n="brand">AgriSmart</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="dashboard.html">
+          <span>📊</span> <span data-i18n="nav_dashboard">Dashboard</span>
+        </a>
+        <a class="nav-link" data-page="features" href="features.html">
+          <span>✨</span> <span data-i18n="nav_features">New Features</span>
+          <span class="nav-badge">6</span>
+        </a>
+        <a class="nav-link" data-page="usage" href="usage.html">
+          <span>💧</span> <span data-i18n="nav_usage">Water Usage</span>
+        </a>
+        <a class="nav-link" data-page="voice" href="voice.html">
+          <span>🎙️</span> <span data-i18n="nav_voice">Voice Messenger</span>
+        </a>
+        <a class="nav-link" data-page="feedback" href="feedback.html">
+          <span>📝</span> <span data-i18n="nav_feedback">Feedback &amp; Overview</span>
+        </a>
+        <a class="nav-link" data-page="contact" href="contact.html">
+          <span>📞</span> <span data-i18n="nav_contact">Contact Us</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="farmer-mini">
+          <div class="farmer-avatar" id="sidebarAvatar">F</div>
+          <div class="farmer-meta">
+            <div class="farmer-name" id="sidebarFarmerName">Farmer</div>
+            <div class="farmer-sub" id="sidebarFarmerSub">Smart Farm</div>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-block" id="logoutBtn">
+          <span>🚪</span> <span data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="page-title" data-i18n="fb_title">Farm Overview &amp; Feedback</h1>
+            <p class="page-subtitle" data-i18n="fb_sub">Manage your farm profile overview and share feedback or suggestions</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="status-chip">
+            <span class="dot-pulse"></span>
+            <span data-i18n="online_status">IoT Sensors Live</span>
+          </div>
+          <div class="lang-select-wrap">
+            <span>🌐</span>
+            <select class="lang-selector" aria-label="Language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="mr">मराठी</option>
+              <option value="ta">தமிழ்</option>
+              <option value="te">తెలుగు</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="grid-equal-2">
+          <!-- Farm Overview Form -->
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" data-i18n="overview_heading">Farm Overview Profile</h2>
+                <p style="margin: 4px 0 0; font-size: 0.84rem; color: var(--text-secondary);" data-i18n="overview_sub">
+                  Keep your field size, soil type, and crop details updated for accurate AI scheduling.
+                </p>
+              </div>
+              <span class="badge badge-green">Active Profile</span>
+            </div>
+
+            <form id="overviewForm">
+              <div class="form-group">
+                <label for="ovFarmer" data-i18n="label_name">Farmer Name</label>
+                <input id="ovFarmer" class="form-control" type="text" required>
+              </div>
+              <div class="form-group">
+                <label for="ovFarm" data-i18n="label_farm">Farm / Village Name</label>
+                <input id="ovFarm" class="form-control" type="text" required>
+              </div>
+              <div class="grid-equal-2" style="margin-bottom: 0; gap: 12px;">
+                <div class="form-group">
+                  <label for="ovAcreage" data-i18n="label_acreage">Total Farm Area (Acres)</label>
+                  <input id="ovAcreage" class="form-control" type="number" step="0.5" min="0.5" value="4.5" required>
+                </div>
+                <div class="form-group">
+                  <label for="ovSoil" data-i18n="label_soil">Soil Type</label>
+                  <select id="ovSoil" class="form-control">
+                    <option value="Loamy">Loamy</option>
+                    <option value="Black Cotton">Black Cotton</option>
+                    <option value="Red Soil">Red Soil</option>
+                    <option value="Clay">Clay</option>
+                    <option value="Sandy Loam">Sandy Loam</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-equal-2" style="margin-bottom: 0; gap: 12px;">
+                <div class="form-group">
+                  <label for="ovMethod" data-i18n="label_irrigation_type">Primary Irrigation System</label>
+                  <select id="ovMethod" class="form-control">
+                    <option value="Drip + Sprinkler">Drip + Sprinkler</option>
+                    <option value="Sub-Surface Drip">Sub-Surface Drip</option>
+                    <option value="Micro-Spray">Micro-Spray</option>
+                    <option value="Solar Mist Greenhouse">Solar Mist Greenhouse</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ovCrops" data-i18n="label_crops">Primary Crops Grown</label>
+                  <input id="ovCrops" class="form-control" type="text" value="Tomato, Wheat, Mango" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_save_overview">Save Farm Overview</button>
+            </form>
+
+            <div class="overview-summary-grid" id="overviewSummary"></div>
+          </div>
+
+          <!-- Farmer Feedback Form -->
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" data-i18n="fb_heading">Submit Farmer Feedback</h2>
+                <p style="margin: 4px 0 0; font-size: 0.84rem; color: var(--text-secondary);" data-i18n="fb_sub_card">
+                  Tell us how AgriSmart is performing on your field or request a feature.
+                </p>
+              </div>
+              <span class="badge badge-blue">24/7 Support</span>
+            </div>
+
+            <form id="feedbackForm">
+              <div class="form-group">
+                <label data-i18n="label_rating">Overall Experience Rating</label>
+                <div class="star-rating" id="starRating">
+                  <button type="button" class="star-btn active" data-val="1">★</button>
+                  <button type="button" class="star-btn active" data-val="2">★</button>
+                  <button type="button" class="star-btn active" data-val="3">★</button>
+                  <button type="button" class="star-btn active" data-val="4">★</button>
+                  <button type="button" class="star-btn active" data-val="5">★</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fbCategory" data-i18n="label_category">Feedback Category</label>
+                <select id="fbCategory" class="form-control">
+                  <option value="App Experience">App Experience &amp; Dashboard</option>
+                  <option value="Sensor Accuracy">Soil &amp; Weather Sensor Accuracy</option>
+                  <option value="Pump & Valve Control">Pump &amp; Valve Automation</option>
+                  <option value="Voice Messenger">Voice Messenger &amp; Commands</option>
+                  <option value="Language Support">Regional Language Translation</option>
+                  <option value="Feature Request">New Feature Request</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fbWaterSat" data-i18n="label_water_sat">Are you satisfied with water savings?</label>
+                <select id="fbWaterSat" class="form-control">
+                  <option value="Yes — Saving 30%+">Yes — Saving 30%+</option>
+                  <option value="Somewhat — Can improve">Somewhat — Can improve</option>
+                  <option value="Needs calibration">Needs sensor calibration</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fbComments" data-i18n="label_comments">Comments / Suggestions</label>
+                <textarea id="fbComments" class="form-control" rows="4" data-i18n-placeholder="fb_placeholder" placeholder="Share your experience, sensor feedback, or feature ideas..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_submit_fb">Submit Feedback</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="fb_history_heading">Submitted Feedback History</h2>
+            <span class="badge badge-green" id="fbCountBadge">0 Entries</span>
+          </div>
+          <div id="feedbackList" style="display: grid; gap: 12px;"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (initAppShell("feedback")) {
+      const farmer = getFarmer() || { name: "Aarav Verma", farm: "Green Valley Plot 4" };
+      const DEFAULT_OVERVIEW = {
+        farmerName: farmer.name || "Aarav Verma",
+        farmName: farmer.farm || "Green Valley Plot 4",
+        acreage: "4.5",
+        soil: "Loamy",
+        method: "Drip + Sprinkler",
+        crops: "Tomato, Wheat, Mango"
+      };
+
+      const DEFAULT_FEEDBACKS = [
+        {
+          id: 1,
+          rating: 5,
+          category: "Pump & Valve Control",
+          waterSat: "Yes — Saving 30%+",
+          comments: "Rain-skip saved an entire morning cycle before Tuesday showers. Very reliable!",
+          date: "Today, 08:15"
+        }
+      ];
+
+      function loadOverview() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("agrismart_overview") || "null");
+          return saved ? { ...DEFAULT_OVERVIEW, ...saved } : DEFAULT_OVERVIEW;
+        } catch {
+          return DEFAULT_OVERVIEW;
+        }
+      }
+
+      function renderOverviewSummary(ov) {
+        const container = document.getElementById("overviewSummary");
+        container.innerHTML = `
+          <div class="overview-pill">
+            <div class="overview-pill-label">Area &amp; Soil</div>
+            <div class="overview-pill-value">${ov.acreage} Acres • ${ov.soil}</div>
+          </div>
+          <div class="overview-pill">
+            <div class="overview-pill-label">Irrigation System</div>
+            <div class="overview-pill-value">${ov.method}</div>
+          </div>
+          <div class="overview-pill">
+            <div class="overview-pill-label">Active Crops</div>
+            <div class="overview-pill-value">${ov.crops}</div>
+          </div>
+        `;
+      }
+
+      const ov = loadOverview();
+      document.getElementById("ovFarmer").value = ov.farmerName;
+      document.getElementById("ovFarm").value = ov.farmName;
+      document.getElementById("ovAcreage").value = ov.acreage;
+      document.getElementById("ovSoil").value = ov.soil;
+      document.getElementById("ovMethod").value = ov.method;
+      document.getElementById("ovCrops").value = ov.crops;
+      renderOverviewSummary(ov);
+
+      document.getElementById("overviewForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const updated = {
+          farmerName: document.getElementById("ovFarmer").value.trim(),
+          farmName: document.getElementById("ovFarm").value.trim(),
+          acreage: document.getElementById("ovAcreage").value,
+          soil: document.getElementById("ovSoil").value,
+          method: document.getElementById("ovMethod").value,
+          crops: document.getElementById("ovCrops").value.trim()
+        };
+        localStorage.setItem("agrismart_overview", JSON.stringify(updated));
+
+        // Sync sidebar display name/farm too
+        const currentFarmer = getFarmer() || {};
+        localStorage.setItem("farmer", JSON.stringify({
+          ...currentFarmer,
+          name: updated.farmerName,
+          farm: updated.farmName
+        }));
+        document.getElementById("sidebarFarmerName").textContent = updated.farmerName;
+        document.getElementById("sidebarFarmerSub").textContent = updated.farmName;
+        document.getElementById("sidebarAvatar").textContent = updated.farmerName.charAt(0).toUpperCase();
+
+        renderOverviewSummary(updated);
+        showToast("Farm overview profile saved!");
+      });
+
+      // Star rating handling
+      let selectedRating = 5;
+      const starBtns = document.querySelectorAll("#starRating .star-btn");
+      function updateStars(val) {
+        selectedRating = val;
+        starBtns.forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.val) <= val);
+        });
+      }
+      starBtns.forEach((btn) => {
+        btn.addEventListener("click", () => updateStars(Number(btn.dataset.val)));
+      });
+
+      function loadFeedbacks() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("agrismart_feedbacks") || "null");
+          return Array.isArray(saved) && saved.length ? saved : DEFAULT_FEEDBACKS;
+        } catch {
+          return DEFAULT_FEEDBACKS;
+        }
+      }
+
+      function renderFeedbacks() {
+        const list = document.getElementById("feedbackList");
+        const items = loadFeedbacks();
+        document.getElementById("fbCountBadge").textContent = `${items.length} ${items.length === 1 ? "Entry" : "Entries"}`;
+        list.innerHTML = "";
+
+        items.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "feedback-item";
+          const stars = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+          div.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="color: #d97706; font-weight: 700;">${stars}</span>
+                <span class="badge badge-blue">${item.category}</span>
+                <span class="badge badge-green">${item.waterSat}</span>
+              </div>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">${item.date}</span>
+            </div>
+            <div style="font-size: 0.92rem; line-height: 1.45;">${item.comments}</div>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      document.getElementById("feedbackForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const items = loadFeedbacks();
+        const newEntry = {
+          id: Date.now(),
+          rating: selectedRating,
+          category: document.getElementById("fbCategory").value,
+          waterSat: document.getElementById("fbWaterSat").value,
+          comments: document.getElementById("fbComments").value.trim(),
+          date: new Date().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+        };
+        items.unshift(newEntry);
+        localStorage.setItem("agrismart_feedbacks", JSON.stringify(items));
+        document.getElementById("fbComments").value = "";
+        updateStars(5);
+        renderFeedbacks();
+        showToast("Thank you! Your feedback has been saved.");
+      });
+
+      renderFeedbacks();
+    }
+  </script>
+</body>
+</html>

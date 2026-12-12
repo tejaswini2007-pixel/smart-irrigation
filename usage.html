@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart — Water Usage</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span>🌱</span>
+        <span data-i18n="brand">AgriSmart</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="dashboard.html">
+          <span>📊</span> <span data-i18n="nav_dashboard">Dashboard</span>
+        </a>
+        <a class="nav-link" data-page="features" href="features.html">
+          <span>✨</span> <span data-i18n="nav_features">New Features</span>
+          <span class="nav-badge">6</span>
+        </a>
+        <a class="nav-link" data-page="usage" href="usage.html">
+          <span>💧</span> <span data-i18n="nav_usage">Water Usage</span>
+        </a>
+        <a class="nav-link" data-page="voice" href="voice.html">
+          <span>🎙️</span> <span data-i18n="nav_voice">Voice Messenger</span>
+        </a>
+        <a class="nav-link" data-page="feedback" href="feedback.html">
+          <span>📝</span> <span data-i18n="nav_feedback">Feedback &amp; Overview</span>
+        </a>
+        <a class="nav-link" data-page="contact" href="contact.html">
+          <span>📞</span> <span data-i18n="nav_contact">Contact Us</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="farmer-mini">
+          <div class="farmer-avatar" id="sidebarAvatar">F</div>
+          <div class="farmer-meta">
+            <div class="farmer-name" id="sidebarFarmerName">Farmer</div>
+            <div class="farmer-sub" id="sidebarFarmerSub">Smart Farm</div>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-block" id="logoutBtn">
+          <span>🚪</span> <span data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="page-title" data-i18n="usage_title">Water &amp; Energy Usage</h1>
+            <p class="page-subtitle" data-i18n="usage_sub">Compare water consumed vs. water saved across zones &amp; weeks</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="exportCsvBtn">
+            <span>⬇️</span> <span data-i18n="btn_export_csv">Export CSV Report</span>
+          </button>
+          <div class="lang-select-wrap">
+            <span>🌐</span>
+            <select class="lang-selector" aria-label="Language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="mr">मराठी</option>
+              <option value="ta">தமிழ்</option>
+              <option value="te">తెలుగు</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="usage_total">Weekly Water Used</span>
+              <div class="kpi-icon">🚿</div>
+            </div>
+            <div class="kpi-value" id="totalUsed">10,550 L</div>
+            <div class="kpi-trend">Avg 1,507 L / day</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="usage_saved">Weekly Water Saved</span>
+              <div class="kpi-icon">💧</div>
+            </div>
+            <div class="kpi-value" id="totalSaved">6,780 L</div>
+            <div class="kpi-trend up">39% groundwater conservation</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="usage_energy">Solar Energy Share</span>
+              <div class="kpi-icon">☀️</div>
+            </div>
+            <div class="kpi-value">82%</div>
+            <div class="kpi-trend up">29.4 kWh solar • 6.4 kWh grid</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="usage_cost">Estimated Savings</span>
+              <div class="kpi-icon">💰</div>
+            </div>
+            <div class="kpi-value">₹1,840</div>
+            <div class="kpi-trend up">Power + water pump wear</div>
+          </div>
+        </section>
+
+        <section class="grid-equal-2">
+          <div class="card">
+            <div class="section-header">
+              <h2 class="section-title" data-i18n="chart_title">7-Day Water Used vs. Saved (Liters)</h2>
+              <select id="periodSelect" class="form-control" style="width: auto; padding: 6px 10px;">
+                <option value="1">This Week</option>
+                <option value="0.92">Last Week</option>
+                <option value="1.15">Dry Season Avg</option>
+              </select>
+            </div>
+            <div class="bar-chart" id="usageChart"></div>
+            <div class="chart-legend">
+              <span><span class="legend-dot" style="background: var(--brand-accent);"></span><span data-i18n="legend_used">Water Used (L)</span></span>
+              <span><span class="legend-dot" style="background: var(--brand-primary);"></span><span data-i18n="legend_saved">Water Saved (L)</span></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h2 class="section-title" data-i18n="zone_breakdown">Zone-by-Zone Consumption</h2>
+              <span class="badge badge-blue">Last 7 Days</span>
+            </div>
+            <div id="zoneUsageList" style="display: grid; gap: 14px;"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title">Daily Pump &amp; Valve Runtime Log</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Water Used (L)</th>
+                  <th>Water Saved (L)</th>
+                  <th>Pump Runtime</th>
+                  <th>Solar Ratio</th>
+                </tr>
+              </thead>
+              <tbody id="usageTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (initAppShell("usage")) {
+      const zoneConsumption = [
+        { name: "Zone A — Tomato Drip", liters: 3420, pct: 32, efficiency: "94%" },
+        { name: "Zone B — Wheat Sprinkler", liters: 3890, pct: 37, efficiency: "81%" },
+        { name: "Zone C — Orchard Micro-Spray", liters: 2150, pct: 20, efficiency: "91%" },
+        { name: "Zone D — Greenhouse Mist", liters: 1090, pct: 11, efficiency: "97%" }
+      ];
+
+      function renderUsage(scale = 1) {
+        const chart = document.getElementById("usageChart");
+        const tbody = document.getElementById("usageTableBody");
+        chart.innerHTML = "";
+        tbody.innerHTML = "";
+
+        let sumUsed = 0;
+        let sumSaved = 0;
+        const maxVal = 2300;
+
+        USAGE_HISTORY.forEach((row) => {
+          const used = Math.round(row.used * scale);
+          const saved = Math.round(row.saved * scale);
+          sumUsed += used;
+          sumSaved += saved;
+
+          const col = document.createElement("div");
+          col.className = "bar-col";
+          const usedH = Math.min(100, Math.round((used / maxVal) * 100));
+          const savedH = Math.min(100, Math.round((saved / maxVal) * 100));
+          col.innerHTML = `
+            <div class="bar-pair">
+              <div class="bar used" style="height: ${usedH}%" title="Used: ${used} L"></div>
+              <div class="bar saved" style="height: ${savedH}%" title="Saved: ${saved} L"></div>
+            </div>
+            <div class="bar-label">${row.day}</div>
+          `;
+          chart.appendChild(col);
+
+          const tr = document.createElement("tr");
+          const mins = Math.round(used / 45);
+          tr.innerHTML = `
+            <td><strong>${row.day}</strong></td>
+            <td>${used.toLocaleString()} L</td>
+            <td style="color: var(--success); font-weight: 600;">+${saved.toLocaleString()} L</td>
+            <td>${mins} min</td>
+            <td><span class="badge badge-green">82% Solar</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById("totalUsed").textContent = sumUsed.toLocaleString() + " L";
+        document.getElementById("totalSaved").textContent = sumSaved.toLocaleString() + " L";
+
+        const zoneList = document.getElementById("zoneUsageList");
+        zoneList.innerHTML = "";
+        zoneConsumption.forEach((z) => {
+          const liters = Math.round(z.liters * scale);
+          const div = document.createElement("div");
+          div.innerHTML = `
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px;">
+              <strong>${z.name}</strong>
+              <span>${liters.toLocaleString()} L (${z.pct}%) • Eff: ${z.efficiency}</span>
+            </div>
+            <div class="progress-bar" style="width: 100%; height: 10px;">
+              <div class="progress-fill" style="width: ${z.pct * 2.2}%;"></div>
+            </div>
+          `;
+          zoneList.appendChild(div);
+        });
+      }
+
+      document.getElementById("periodSelect").addEventListener("change", (e) => {
+        renderUsage(parseFloat(e.target.value));
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const lines = ["Day,Water_Used_Liters,Water_Saved_Liters"];
+        USAGE_HISTORY.forEach((r) => lines.push(`${r.day},${r.used},${r.saved}`));
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "agrismart-water-usage.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("CSV usage report downloaded!");
+      });
+
+      renderUsage(1);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart — Contact &amp; Support</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span>🌱</span>
+        <span data-i18n="brand">AgriSmart</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="dashboard.html">
+          <span>📊</span> <span data-i18n="nav_dashboard">Dashboard</span>
+        </a>
+        <a class="nav-link" data-page="features" href="features.html">
+          <span>✨</span> <span data-i18n="nav_features">New Features</span>
+          <span class="nav-badge">6</span>
+        </a>
+        <a class="nav-link" data-page="usage" href="usage.html">
+          <span>💧</span> <span data-i18n="nav_usage">Water Usage</span>
+        </a>
+        <a class="nav-link" data-page="voice" href="voice.html">
+          <span>🎙️</span> <span data-i18n="nav_voice">Voice Messenger</span>
+        </a>
+        <a class="nav-link" data-page="feedback" href="feedback.html">
+          <span>📝</span> <span data-i18n="nav_feedback">Feedback &amp; Overview</span>
+        </a>
+        <a class="nav-link" data-page="contact" href="contact.html">
+          <span>📞</span> <span data-i18n="nav_contact">Contact Us</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="farmer-mini">
+          <div class="farmer-avatar" id="sidebarAvatar">F</div>
+          <div class="farmer-meta">
+            <div class="farmer-name" id="sidebarFarmerName">Farmer</div>
+            <div class="farmer-sub" id="sidebarFarmerSub">Smart Farm</div>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-block" id="logoutBtn">
+          <span>🚪</span> <span id="logoutLabel" data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="page-title" data-i18n="contact_title">Contact &amp; Farmer Support</h1>
+            <p class="page-subtitle" data-i18n="contact_sub">Reach technicians, agronomists, and 24/7 smart irrigation support</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="status-chip">
+            <span class="dot-pulse"></span>
+            <span data-i18n="online_status">IoT Sensors Live</span>
+          </div>
+          <div class="lang-select-wrap">
+            <span>🌐</span>
+            <select class="lang-selector" aria-label="Language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="mr">मराठी</option>
+              <option value="ta">தமிழ்</option>
+              <option value="te">తెలుగు</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="contact_helpline">24/7 Farmer Helpline</span>
+              <div class="kpi-icon">📞</div>
+            </div>
+            <div class="kpi-value" style="font-size: 1.35rem;">1800-419-2474</div>
+            <div class="kpi-trend up">Toll-Free • Multi-language</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span>WhatsApp &amp; Field Tech</span>
+              <div class="kpi-icon">💬</div>
+            </div>
+            <div class="kpi-value" style="font-size: 1.35rem;">+91 98200 54321</div>
+            <div class="kpi-trend">Avg reply under 15 mins</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="contact_email_card">Support Email</span>
+              <div class="kpi-icon">✉️</div>
+            </div>
+            <div class="kpi-value" style="font-size: 1.25rem;">support@agrismart.io</div>
+            <div class="kpi-trend">Hardware &amp; Warranty Desk</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="contact_office">Regional Agri-Hub</span>
+              <div class="kpi-icon">📍</div>
+            </div>
+            <div class="kpi-value" style="font-size: 1.15rem;">Krishi Tech Park, Sector 4</div>
+            <div class="kpi-trend" data-i18n="contact_hours">Mon–Sat • 08:00 – 20:00</div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" data-i18n="contact_form_heading">Send a Support Request</h2>
+                <p style="margin: 4px 0 0; font-size: 0.84rem; color: var(--text-secondary);" data-i18n="contact_form_sub">
+                  Report a sensor/valve issue or request a technician visit.
+                </p>
+              </div>
+              <span class="badge badge-green">Fast Response</span>
+            </div>
+
+            <form id="contactForm">
+              <div class="grid-equal-2" style="margin-bottom: 0; gap: 12px;">
+                <div class="form-group">
+                  <label for="cName" data-i18n="label_name">Farmer Name</label>
+                  <input id="cName" class="form-control" type="text" required>
+                </div>
+                <div class="form-group">
+                  <label for="cPhone" data-i18n="label_phone">Phone / WhatsApp Number</label>
+                  <input id="cPhone" class="form-control" type="tel" placeholder="+91 98XXX XXXXX" required>
+                </div>
+              </div>
+
+              <div class="grid-equal-2" style="margin-bottom: 0; gap: 12px;">
+                <div class="form-group">
+                  <label for="cEmail" data-i18n="label_email">Email Address</label>
+                  <input id="cEmail" class="form-control" type="email" required>
+                </div>
+                <div class="form-group">
+                  <label for="cTopic" data-i18n="label_topic">Inquiry Topic</label>
+                  <select id="cTopic" class="form-control">
+                    <option value="Sensor / Valve Repair">Sensor / Valve Repair</option>
+                    <option value="Solar Pump & Battery">Solar Pump &amp; Battery</option>
+                    <option value="Agronomy Consultation">Agronomy Consultation</option>
+                    <option value="Account & Subscription">Account &amp; Subscription</option>
+                    <option value="New Field Setup">New Field Setup</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cUrgency" data-i18n="label_urgency">Urgency Level</label>
+                <select id="cUrgency" class="form-control">
+                  <option value="Normal (24h response)">Normal (24h response)</option>
+                  <option value="High (Same-day call)">High (Same-day call)</option>
+                  <option value="Urgent — Pump/Valve Offline">Urgent — Pump/Valve Offline</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="cMessage" data-i18n="label_message">Message / Issue Details</label>
+                <textarea id="cMessage" class="form-control" rows="4" data-i18n-placeholder="contact_placeholder" placeholder="Describe your sensor, pump, or field question..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_send_ticket">Send Message</button>
+            </form>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div class="card">
+              <div class="section-header">
+                <h2 class="section-title">Quick Field Self-Check</h2>
+                <span class="badge badge-amber">Before Dispatch</span>
+              </div>
+              <div style="display: grid; gap: 10px; font-size: 0.88rem;">
+                <div style="padding: 10px 12px; background: var(--bg-page); border-radius: 10px;">
+                  <strong>1. Solar MPPT Breaker:</strong> Verify the DC isolator switch near the pump box is in the ON position.
+                </div>
+                <div style="padding: 10px 12px; background: var(--bg-page); border-radius: 10px;">
+                  <strong>2. LoRa / Wi-Fi Gateway LED:</strong> Solid green means cloud telemetry is live; blinking amber means reconnecting.
+                </div>
+                <div style="padding: 10px 12px; background: var(--bg-page); border-radius: 10px;">
+                  <strong>3. Solenoid Strainer:</strong> Flush the inline Y-strainer if flow rate drops below 20 L/min.
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-header">
+                <h2 class="section-title">Regional Service Hubs</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Hub</th>
+                      <th>Technician Lead</th>
+                      <th>Coverage</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>North Valley Hub</td>
+                      <td>Suresh Nair</td>
+                      <td>Within 2 hrs</td>
+                    </tr>
+                    <tr>
+                      <td>West Drip Center</td>
+                      <td>Kavita Deshmukh</td>
+                      <td>Within 3 hrs</td>
+                    </tr>
+                    <tr>
+                      <td>South Solar Desk</td>
+                      <td>Arjun Reddy</td>
+                      <td>Same day</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="contact_tickets_heading">Your Recent Support Tickets</h2>
+            <span class="badge badge-blue" id="ticketCountBadge">1 Ticket</span>
+          </div>
+          <div id="ticketList" style="display: grid; gap: 12px;"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const isLoggedIn = sessionStorage.getItem("loggedIn") === "yes";
+    if (isLoggedIn) {
+      initAppShell("contact");
+    } else {
+      document.querySelector('.nav-link[data-page="contact"]').classList.add("active");
+      const menuBtn = document.getElementById("menuToggle");
+      const sidebar = document.getElementById("sidebar");
+      if (menuBtn && sidebar) menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      const logoutBtn = document.getElementById("logoutBtn");
+      const logoutLabel = document.getElementById("logoutLabel");
+      if (logoutLabel) {
+        logoutLabel.removeAttribute("data-i18n");
+        logoutLabel.textContent = "Back to Login";
+      }
+      if (logoutBtn) logoutBtn.addEventListener("click", () => (window.location.href = "index.html"));
+    }
+
+    const farmer = getFarmer() || {};
+    if (farmer.name) document.getElementById("cName").value = farmer.name;
+    if (farmer.email) document.getElementById("cEmail").value = farmer.email;
+
+    const DEFAULT_TICKETS = [
+      {
+        id: "AG-1042",
+        topic: "Solar Pump & Battery",
+        urgency: "Normal (24h response)",
+        message: "Requested annual MPPT firmware check before summer peak season.",
+        status: "Scheduled",
+        date: "Yesterday"
+      }
+    ];
+
+    function loadTickets() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("agrismart_contact_tickets") || "null");
+        return Array.isArray(saved) && saved.length ? saved : DEFAULT_TICKETS;
+      } catch {
+        return DEFAULT_TICKETS;
+      }
+    }
+
+    function renderTickets() {
+      const list = document.getElementById("ticketList");
+      const tickets = loadTickets();
+      document.getElementById("ticketCountBadge").textContent =
+        `${tickets.length} ${tickets.length === 1 ? "Ticket" : "Tickets"}`;
+      list.innerHTML = "";
+
+      tickets.forEach((tk) => {
+        const div = document.createElement("div");
+        div.className = "feedback-item";
+        div.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <strong>#${tk.id}</strong>
+              <span class="badge badge-blue">${tk.topic}</span>
+              <span class="badge badge-amber">${tk.urgency}</span>
+              <span class="badge badge-green">${tk.status}</span>
+            </div>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">${tk.date}</span>
+          </div>
+          <div style="font-size: 0.92rem; line-height: 1.45;">${tk.message}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tickets = loadTickets();
+      const ticketId = "AG-" + Math.floor(1100 + Math.random() * 8900);
+      tickets.unshift({
+        id: ticketId,
+        name: document.getElementById("cName").value.trim(),
+        phone: document.getElementById("cPhone").value.trim(),
+        email: document.getElementById("cEmail").value.trim(),
+        topic: document.getElementById("cTopic").value,
+        urgency: document.getElementById("cUrgency").value,
+        message: document.getElementById("cMessage").value.trim(),
+        status: "Open",
+        date: new Date().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+      });
+      localStorage.setItem("agrismart_contact_tickets", JSON.stringify(tickets));
+      document.getElementById("cMessage").value = "";
+      renderTickets();
+      showToast(`Support ticket #${ticketId} submitted!`);
+    });
+
+    renderTickets();
+  </script>
+</body>
+</html>

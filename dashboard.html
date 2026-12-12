@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart — Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span>🌱</span>
+        <span data-i18n="brand">AgriSmart</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="dashboard.html">
+          <span>📊</span> <span data-i18n="nav_dashboard">Dashboard</span>
+        </a>
+        <a class="nav-link" data-page="features" href="features.html">
+          <span>✨</span> <span data-i18n="nav_features">New Features</span>
+          <span class="nav-badge">6</span>
+        </a>
+        <a class="nav-link" data-page="usage" href="usage.html">
+          <span>💧</span> <span data-i18n="nav_usage">Water Usage</span>
+        </a>
+        <a class="nav-link" data-page="voice" href="voice.html">
+          <span>🎙️</span> <span data-i18n="nav_voice">Voice Messenger</span>
+        </a>
+        <a class="nav-link" data-page="feedback" href="feedback.html">
+          <span>📝</span> <span data-i18n="nav_feedback">Feedback &amp; Overview</span>
+        </a>
+        <a class="nav-link" data-page="contact" href="contact.html">
+          <span>📞</span> <span data-i18n="nav_contact">Contact Us</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="farmer-mini">
+          <div class="farmer-avatar" id="sidebarAvatar">F</div>
+          <div class="farmer-meta">
+            <div class="farmer-name" id="sidebarFarmerName">Farmer</div>
+            <div class="farmer-sub" id="sidebarFarmerSub">Smart Farm</div>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-block" id="logoutBtn">
+          <span>🚪</span> <span data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="page-title" data-i18n="dash_title">Smart Irrigation Dashboard</h1>
+            <p class="page-subtitle" data-i18n="dash_sub">Real-time field moisture, pump control &amp; weather automation</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="status-chip">
+            <span class="dot-pulse"></span>
+            <span data-i18n="online_status">IoT Sensors Live</span>
+          </div>
+          <div class="lang-select-wrap">
+            <span>🌐</span>
+            <select class="lang-selector" aria-label="Language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="mr">मराठी</option>
+              <option value="ta">தமிழ்</option>
+              <option value="te">తెలుగు</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="kpi_moisture">Avg Soil Moisture</span>
+              <div class="kpi-icon">🌱</div>
+            </div>
+            <div class="kpi-value" id="avgMoisture">61%</div>
+            <div class="kpi-trend up" data-i18n="kpi_moisture_trend">Optimal range: 55% – 75%</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="kpi_temp">Field Temperature</span>
+              <div class="kpi-icon">☀️</div>
+            </div>
+            <div class="kpi-value" id="fieldTemp">29°C</div>
+            <div class="kpi-trend" data-i18n="kpi_temp_trend">Humidity 62% • Light breeze</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="kpi_tank">Overhead Tank Level</span>
+              <div class="kpi-icon">🚰</div>
+            </div>
+            <div class="kpi-value" id="tankLevel">84%</div>
+            <div class="kpi-trend up" data-i18n="kpi_tank_trend">Solar pump recharging</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span data-i18n="kpi_saved">Water Saved Today</span>
+              <div class="kpi-icon">💧</div>
+            </div>
+            <div class="kpi-value" id="waterSaved">1,120 L</div>
+            <div class="kpi-trend up" data-i18n="kpi_saved_trend">+34% vs flood irrigation</div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="section-header">
+              <h2 class="section-title" data-i18n="zones_title">Irrigation Zones &amp; Valve Control</h2>
+              <button class="btn btn-secondary" id="autoAllBtn" data-i18n="btn_auto_all">Enable Auto-Schedule</button>
+            </div>
+            <div class="zone-list" id="zoneList"></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div class="card">
+              <div class="section-header">
+                <h2 class="section-title" data-i18n="weather_title">Weather &amp; Rain-Skip Forecast</h2>
+                <span class="badge badge-blue">Rain Skip: ON</span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <div>
+                  <div style="font-size: 2rem; font-weight: 800;">29°C ⛅</div>
+                  <div style="color: var(--text-secondary); font-size: 0.88rem;">Partly Cloudy • Rain Prob: 22%</div>
+                </div>
+                <div style="text-align: right; font-size: 0.85rem; color: var(--text-secondary);">
+                  <div>ET₀: <strong>4.3 mm/day</strong></div>
+                  <div>Wind: <strong>11 km/h</strong></div>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center;">
+                <div style="background: var(--bg-page); padding: 10px 6px; border-radius: 10px;">
+                  <div style="font-size: 0.78rem; color: var(--text-secondary);">Tomorrow</div>
+                  <div style="font-size: 1.2rem; margin: 4px 0;">🌦️</div>
+                  <div style="font-weight: 700; font-size: 0.86rem;">68% Rain</div>
+                </div>
+                <div style="background: var(--bg-page); padding: 10px 6px; border-radius: 10px;">
+                  <div style="font-size: 0.78rem; color: var(--text-secondary);">Day 2</div>
+                  <div style="font-size: 1.2rem; margin: 4px 0;">☀️</div>
+                  <div style="font-weight: 700; font-size: 0.86rem;">10% Rain</div>
+                </div>
+                <div style="background: var(--bg-page); padding: 10px 6px; border-radius: 10px;">
+                  <div style="font-size: 0.78rem; color: var(--text-secondary);">Day 3</div>
+                  <div style="font-size: 1.2rem; margin: 4px 0;">🌤️</div>
+                  <div style="font-weight: 700; font-size: 0.86rem;">18% Rain</div>
+                </div>
+                <div style="background: var(--bg-page); padding: 10px 6px; border-radius: 10px;">
+                  <div style="font-size: 0.78rem; color: var(--text-secondary);">Day 4</div>
+                  <div style="font-size: 1.2rem; margin: 4px 0;">🌧️</div>
+                  <div style="font-weight: 700; font-size: 0.86rem;">75% Rain</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-header">
+                <h2 class="section-title" data-i18n="alerts_title">Recent Field Alerts</h2>
+                <a href="voice.html" style="font-size: 0.84rem; font-weight: 600;">🎙️ Ask Voice AI</a>
+              </div>
+              <div style="display: grid; gap: 10px; font-size: 0.88rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; background: #fef3c7; border-radius: 9px;">
+                  <span>⚠️ Zone B moisture dipped to 52%</span>
+                  <span style="color: #92400e; font-weight: 600;">12m ago</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; background: #dcfce7; border-radius: 9px;">
+                  <span>✅ Rain-Skip scheduled for tomorrow 06:00</span>
+                  <span style="color: #166534; font-weight: 600;">1h ago</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; background: #e0f2fe; border-radius: 9px;">
+                  <span>🔋 Solar pump battery at 96% peak charge</span>
+                  <span style="color: #075985; font-weight: 600;">2h ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="schedule_title">Today's Automated Schedule</h2>
+            <a href="usage.html" class="btn btn-secondary">📈 <span data-i18n="nav_usage">Water Usage</span></a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time Slot</th>
+                  <th>Zone</th>
+                  <th>Duration</th>
+                  <th>Est. Volume</th>
+                  <th>Trigger</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>05:30 – 06:05</td>
+                  <td>Zone A — Tomato Drip</td>
+                  <td>35 min</td>
+                  <td>1,470 L</td>
+                  <td>Moisture &lt; 60%</td>
+                  <td><span class="badge badge-green">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>06:15 – 06:45</td>
+                  <td>Zone C — Orchard Micro-Spray</td>
+                  <td>30 min</td>
+                  <td>1,620 L</td>
+                  <td>ET₀ Schedule</td>
+                  <td><span class="badge badge-green">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>17:30 – 18:00</td>
+                  <td>Zone B — Wheat Sprinkler</td>
+                  <td>30 min</td>
+                  <td>2,040 L</td>
+                  <td>Soil Threshold</td>
+                  <td><span class="badge badge-blue">Scheduled</span></td>
+                </tr>
+                <tr>
+                  <td>18:15 – 18:35</td>
+                  <td>Zone D — Greenhouse Mist</td>
+                  <td>20 min</td>
+                  <td>560 L</td>
+                  <td>Humidity &lt; 65%</td>
+                  <td><span class="badge badge-amber">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (initAppShell("dashboard")) {
+      let zones = getZones();
+
+      function renderZones() {
+        const container = document.getElementById("zoneList");
+        container.innerHTML = "";
+
+        let moistureSum = 0;
+        zones.forEach((z, idx) => {
+          moistureSum += z.moisture;
+          const item = document.createElement("div");
+          item.className = "zone-item";
+          item.innerHTML = `
+            <div class="zone-info">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <h4>${z.name}</h4>
+                <span class="badge ${z.active ? "badge-green" : "badge-amber"}">
+                  ${z.active ? t("zone_running") : t("zone_idle")}
+                </span>
+              </div>
+              <div class="zone-meta">
+                <span>💧 Moisture: <strong>${z.moisture}%</strong> (Target ${z.target}%)</span>
+                <span>🚿 Flow: <strong>${z.active ? z.flowLpm : 0} L/min</strong></span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: ${z.moisture}%;"></div>
+              </div>
+            </div>
+            <label class="switch" title="Toggle valve">
+              <input type="checkbox" ${z.active ? "checked" : ""} data-idx="${idx}">
+              <span class="slider"></span>
+            </label>
+          `;
+          container.appendChild(item);
+        });
+
+        const avg = Math.round(moistureSum / zones.length);
+        document.getElementById("avgMoisture").textContent = avg + "%";
+
+        container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            const idx = Number(e.target.dataset.idx);
+            zones[idx].active = e.target.checked;
+            saveZones(zones);
+            renderZones();
+            showToast(`${zones[idx].name}: ${zones[idx].active ? t("zone_running") : t("zone_idle")}`);
+          });
+        });
+      }
+
+      document.getElementById("autoAllBtn").addEventListener("click", () => {
+        zones = zones.map((z) => ({
+          ...z,
+          auto: true,
+          active: z.moisture < z.target
+        }));
+        saveZones(zones);
+        renderZones();
+        showToast("Auto-Schedule enabled based on target soil moisture!");
+      });
+
+      // Gentle live sensor simulation every 4 seconds
+      setInterval(() => {
+        let changed = false;
+        zones = zones.map((z) => {
+          if (z.active && z.moisture < 85) {
+            changed = true;
+            return { ...z, moisture: Math.min(85, z.moisture + 1) };
+          }
+          return z;
+        });
+        if (changed) {
+          saveZones(zones);
+          renderZones();
+        }
+      }, 4000);
+
+      window.addEventListener("agrismart:langchange", renderZones);
+      renderZones();
+    }
+  </script>
+</body>
+</html>

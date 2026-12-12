@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart — Voice Messenger</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span>🌱</span>
+        <span data-i18n="brand">AgriSmart</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="dashboard.html">
+          <span>📊</span> <span data-i18n="nav_dashboard">Dashboard</span>
+        </a>
+        <a class="nav-link" data-page="features" href="features.html">
+          <span>✨</span> <span data-i18n="nav_features">New Features</span>
+          <span class="nav-badge">6</span>
+        </a>
+        <a class="nav-link" data-page="usage" href="usage.html">
+          <span>💧</span> <span data-i18n="nav_usage">Water Usage</span>
+        </a>
+        <a class="nav-link" data-page="voice" href="voice.html">
+          <span>🎙️</span> <span data-i18n="nav_voice">Voice Messenger</span>
+        </a>
+        <a class="nav-link" data-page="feedback" href="feedback.html">
+          <span>📝</span> <span data-i18n="nav_feedback">Feedback &amp; Overview</span>
+        </a>
+        <a class="nav-link" data-page="contact" href="contact.html">
+          <span>📞</span> <span data-i18n="nav_contact">Contact Us</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="farmer-mini">
+          <div class="farmer-avatar" id="sidebarAvatar">F</div>
+          <div class="farmer-meta">
+            <div class="farmer-name" id="sidebarFarmerName">Farmer</div>
+            <div class="farmer-sub" id="sidebarFarmerSub">Smart Farm</div>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-block" id="logoutBtn">
+          <span>🚪</span> <span data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="page-title" data-i18n="voice_title">Voice Messenger &amp; Farm Assistant</h1>
+            <p class="page-subtitle" data-i18n="voice_sub">Send voice notes to advisors &amp; speak commands in your language</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600;">
+            <input type="checkbox" id="autoSpeakToggle" checked>
+            🔊 Auto-Speak Replies
+          </label>
+          <div class="lang-select-wrap">
+            <span>🌐</span>
+            <select class="lang-selector" aria-label="Language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="mr">मराठी</option>
+              <option value="ta">தமிழ்</option>
+              <option value="te">తెలుగు</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="voice-layout">
+          <section class="card" style="height: fit-content;">
+            <div class="section-header">
+              <h2 class="section-title" data-i18n="contacts_title">Farm Channels &amp; Advisors</h2>
+            </div>
+            <div class="contact-list" id="contactList"></div>
+          </section>
+
+          <section class="card chat-box">
+            <div class="section-header" style="margin-bottom: 10px;">
+              <div>
+                <h2 class="section-title" id="activeContactName">AgriSmart Voice AI</h2>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);" id="activeContactRole">Hands-free irrigation controller</div>
+              </div>
+              <span class="badge badge-green" id="recStatusBadge">Ready</span>
+            </div>
+
+            <div class="quick-prompts" id="quickPrompts">
+              <button class="prompt-chip" data-cmd="Check soil moisture">💧 Check soil moisture</button>
+              <button class="prompt-chip" data-cmd="Turn on Zone B">🚰 Turn on Zone B</button>
+              <button class="prompt-chip" data-cmd="Turn off Zone A">⏹️ Turn off Zone A</button>
+              <button class="prompt-chip" data-cmd="Water usage report">📊 Water usage report</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;" data-i18n="voice_hint">
+              Tip: Tap the microphone to record a voice note or issue a voice command like 'Turn on Zone A' or 'Check moisture'.
+            </div>
+
+            <form class="chat-composer" id="chatForm">
+              <button type="button" class="mic-btn" id="micBtn" title="Record Voice Message">🎙️</button>
+              <input type="text" id="msgInput" class="form-control" data-i18n-placeholder="voice_placeholder" placeholder="Type a message or tap mic to speak...">
+              <button type="submit" class="btn btn-primary" data-i18n="btn_send">Send</button>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (initAppShell("voice")) {
+      const CONTACTS = [
+        { id: "ai", name: "AgriSmart Voice AI", role: "Live Pump & Sensor Voice Assistant", avatar: "🤖" },
+        { id: "agronomist", name: "Dr. Meera (Agronomist)", role: "Crop Health & Fertigation Advisor", avatar: "👩‍🌾" },
+        { id: "operator", name: "Ramesh (Field Operator)", role: "Valve & Solar Pump Maintenance", avatar: "👷" },
+        { id: "coop", name: "Village Water Co-op", role: "Community Canal & Rain Alerts", avatar: "🌾" }
+      ];
+
+      const DEFAULT_THREADS = {
+        ai: [
+          {
+            sender: "them",
+            text: "Hello! I am AgriSmart Voice AI. Tap the mic or use a quick command to check moisture, control valves, or hear today's water savings.",
+            time: "09:00",
+            hasVoice: true,
+            duration: "0:06"
+          }
+        ],
+        agronomist: [
+          {
+            sender: "them",
+            text: "Morning! Tomato Zone A is in fruiting stage — keep soil moisture around 65–70% and apply balanced NPK fertigation this evening.",
+            time: "08:30",
+            hasVoice: true,
+            duration: "0:08"
+          }
+        ],
+        operator: [
+          {
+            sender: "them",
+            text: "Checked solar pump MPPT controller and cleaned Zone B sprinkler nozzles. Pressure is steady at 2.4 bar.",
+            time: "Yesterday",
+            hasVoice: true,
+            duration: "0:05"
+          }
+        ],
+        coop: [
+          {
+            sender: "them",
+            text: "Rain alert: 68% rain probability expected tomorrow morning. Auto Rain-Skip is recommended for all open-field plots.",
+            time: "07:45",
+            hasVoice: false
+          }
+        ]
+      };
+
+      function loadThreads() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("agrismart_voice_threads") || "null");
+          return saved || structuredClone(DEFAULT_THREADS);
+        } catch {
+          return structuredClone(DEFAULT_THREADS);
+        }
+      }
+
+      function saveThreads(threads) {
+        localStorage.setItem("agrismart_voice_threads", JSON.stringify(threads));
+      }
+
+      let threads = loadThreads();
+      let activeId = "ai";
+      let isRecording = false;
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let recStartTime = 0;
+      let speechRec = null;
+
+      function speakText(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = LANG_SPEECH_CODES[getCurrentLang()] || "en-IN";
+        utter.rate = 1.0;
+        window.speechSynthesis.speak(utter);
+      }
+
+      function renderContacts() {
+        const list = document.getElementById("contactList");
+        list.innerHTML = "";
+        CONTACTS.forEach((c) => {
+          const item = document.createElement("div");
+          item.className = `contact-item ${c.id === activeId ? "active" : ""}`;
+          item.innerHTML = `
+            <div class="kpi-icon" style="flex-shrink: 0;">${c.avatar}</div>
+            <div style="min-width: 0;">
+              <div style="font-weight: 700; font-size: 0.92rem;">${c.name}</div>
+              <div style="font-size: 0.78rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.role}</div>
+            </div>
+          `;
+          item.addEventListener("click", () => {
+            activeId = c.id;
+            renderContacts();
+            renderChat();
+          });
+          list.appendChild(item);
+        });
+      }
+
+      function renderChat() {
+        const contact = CONTACTS.find((c) => c.id === activeId);
+        document.getElementById("activeContactName").textContent = `${contact.avatar} ${contact.name}`;
+        document.getElementById("activeContactRole").textContent = contact.role;
+
+        const box = document.getElementById("chatMessages");
+        box.innerHTML = "";
+        const msgs = threads[activeId] || [];
+
+        msgs.forEach((m, idx) => {
+          const bubble = document.createElement("div");
+          bubble.className = `msg-bubble ${m.sender === "me" ? "outgoing" : "incoming"}`;
+
+          let voiceHtml = "";
+          if (m.hasVoice) {
+            voiceHtml = `
+              <div class="voice-note-bar">
+                <button type="button" class="btn btn-secondary play-voice-btn" data-idx="${idx}" style="padding: 4px 10px; font-size: 0.78rem;">
+                  ▶ ${t("btn_speak_reply")}
+                </button>
+                <div class="waveform">
+                  <span style="height: 7px;"></span><span style="height: 15px;"></span><span style="height: 10px;"></span>
+                  <span style="height: 18px;"></span><span style="height: 12px;"></span><span style="height: 8px;"></span>
+                  <span style="height: 16px;"></span><span style="height: 11px;"></span>
+                </div>
+                <span style="font-size: 0.75rem;">${m.duration || "0:04"}</span>
+              </div>
+            `;
+          }
+
+          bubble.innerHTML = `
+            <div>${m.text}</div>
+            ${voiceHtml}
+            <div class="msg-meta">
+              <span>${m.time}</span>
+              ${!m.hasVoice ? `<button type="button" class="play-voice-btn" data-idx="${idx}" style="border:none;background:transparent;color:inherit;cursor:pointer;font-size:0.75rem;padding:0;">🔊 ${t("btn_speak_reply")}</button>` : ""}
+            </div>
+          `;
+          box.appendChild(bubble);
+        });
+
+        box.querySelectorAll(".play-voice-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const msg = msgs[Number(btn.dataset.idx)];
+            if (msg.audioUrl) {
+              const audio = new Audio(msg.audioUrl);
+              audio.play().catch(() => speakText(msg.text));
+            } else {
+              speakText(msg.text);
+            }
+          });
+        });
+
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function nowTime() {
+        const d = new Date();
+        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function processAssistantReply(inputText) {
+        const lower = inputText.toLowerCase();
+        let zones = getZones();
+
+        if (activeId === "ai") {
+          const turnOn = lower.includes("on") || lower.includes("start") || lower.includes("चालू") || lower.includes("सुरू");
+          const turnOff = lower.includes("off") || lower.includes("stop") || lower.includes("बंद") || lower.includes("थांब");
+          const zoneMatch = lower.match(/zone\s*([a-d])|ज़ोन\s*([a-d])/i);
+
+          if ((turnOn || turnOff) && zoneMatch) {
+            const zid = (zoneMatch[1] || zoneMatch[2]).toUpperCase();
+            zones = zones.map((z) => z.id === zid ? { ...z, active: turnOn } : z);
+            saveZones(zones);
+            const targetZone = zones.find((z) => z.id === zid);
+            return `Done! ${targetZone.name} is now ${turnOn ? "IRRIGATING" : "OFF (Standby)"}. Current moisture is ${targetZone.moisture}%.`;
+          }
+
+          if (lower.includes("moisture") || lower.includes("नमी") || lower.includes("ओलावा") || lower.includes("ईர") || lower.includes("తేమ")) {
+            const summary = zones.map((z) => `Zone ${z.id}: ${z.moisture}%`).join(", ");
+            const avg = Math.round(zones.reduce((a, b) => a + b.moisture, 0) / zones.length);
+            return `Average soil moisture is ${avg}%. Breakdown — ${summary}.`;
+          }
+
+          if (lower.includes("usage") || lower.includes("water") || lower.includes("पानी") || lower.includes("पाणी")) {
+            return "This week you used 10,550 liters and saved 6,780 liters compared to flood irrigation, with 82% powered by solar.";
+          }
+
+          return `Command received: "${inputText}". All 4 zones are online, tank level is 84%, and Rain-Skip is active for tomorrow.`;
+        }
+
+        if (activeId === "agronomist") {
+          return "Received your message! Based on today's 4.3 mm ET₀, drip fertigation for 25 minutes in Zone A is ideal after 17:00.";
+        }
+        if (activeId === "operator") {
+          return "Got it! I am near the pump house now and will inspect the line pressure right away.";
+        }
+        return "Shared with the Village Water Co-op channel. Farmers in Sector 2 confirmed rain-skip is active.";
+      }
+
+      function sendMessage(text, voiceMeta = null) {
+        const clean = text.trim();
+        if (!clean && !voiceMeta) return;
+
+        threads[activeId] = threads[activeId] || [];
+        threads[activeId].push({
+          sender: "me",
+          text: clean || "🎙️ Voice Message",
+          time: nowTime(),
+          hasVoice: !!voiceMeta,
+          duration: voiceMeta ? voiceMeta.duration : undefined,
+          audioUrl: voiceMeta ? voiceMeta.audioUrl : undefined
+        });
+        saveThreads(threads);
+        renderChat();
+
+        setTimeout(() => {
+          const reply = processAssistantReply(clean || "Check soil moisture");
+          threads[activeId].push({
+            sender: "them",
+            text: reply,
+            time: nowTime(),
+            hasVoice: true,
+            duration: "0:05"
+          });
+          saveThreads(threads);
+          renderChat();
+          if (document.getElementById("autoSpeakToggle").checked) {
+            speakText(reply);
+          }
+        }, 450);
+      }
+
+      document.getElementById("chatForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("msgInput");
+        sendMessage(input.value);
+        input.value = "";
+      });
+
+      document.getElementById("quickPrompts").querySelectorAll(".prompt-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeId = "ai";
+          renderContacts();
+          sendMessage(chip.dataset.cmd);
+        });
+      });
+
+      const micBtn = document.getElementById("micBtn");
+      const recBadge = document.getElementById("recStatusBadge");
+
+      async function startRecording() {
+        isRecording = true;
+        micBtn.classList.add("recording");
+        recBadge.textContent = "Recording...";
+        recBadge.className = "badge badge-red";
+        recStartTime = Date.now();
+        audioChunks = [];
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+          try {
+            speechRec = new SpeechRecognition();
+            speechRec.lang = LANG_SPEECH_CODES[getCurrentLang()] || "en-IN";
+            speechRec.interimResults = false;
+            speechRec.onresult = (ev) => {
+              const transcript = ev.results[0][0].transcript;
+              document.getElementById("msgInput").value = transcript;
+            };
+            speechRec.start();
+          } catch {}
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+            mediaRecorder.onstop = () => {
+              stream.getTracks().forEach((tr) => tr.stop());
+              const secs = Math.max(1, Math.round((Date.now() - recStartTime) / 1000));
+              const dur = `0:0${Math.min(9, secs)}`;
+              const blob = new Blob(audioChunks, { type: "audio/webm" });
+              const reader = new FileReader();
+              reader.onloadend = () => {
+                const typed = document.getElementById("msgInput").value.trim();
+                document.getElementById("msgInput").value = "";
+                sendMessage(typed || "🎙️ Recorded voice note", { duration: dur, audioUrl: reader.result });
+              };
+              reader.readAsDataURL(blob);
+            };
+            mediaRecorder.start();
+          } catch {
+            // Mic blocked/unavailable; stopRecording handles fallback voice note cleanly
+          }
+        }
+      }
+
+      function stopRecording() {
+        isRecording = false;
+        micBtn.classList.remove("recording");
+        recBadge.textContent = "Ready";
+        recBadge.className = "badge badge-green";
+
+        if (speechRec) {
+          try { speechRec.stop(); } catch {}
+          speechRec = null;
+        }
+
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+          mediaRecorder = null;
+        } else {
+          const secs = Math.max(2, Math.round((Date.now() - recStartTime) / 1000));
+          const typed = document.getElementById("msgInput").value.trim();
+          document.getElementById("msgInput").value = "";
+          sendMessage(typed || "Check soil moisture (Voice Note)", { duration: `0:0${Math.min(9, secs)}` });
+        }
+      }
+
+      micBtn.addEventListener("click", () => {
+        if (!isRecording) startRecording();
+        else stopRecording();
+      });
+
+      renderContacts();
+      renderChat();
+    }
+  </script>
+</body>
+</html>

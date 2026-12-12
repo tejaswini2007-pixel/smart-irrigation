@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart — New Features</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span>🌱</span>
+        <span data-i18n="brand">AgriSmart</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="dashboard.html">
+          <span>📊</span> <span data-i18n="nav_dashboard">Dashboard</span>
+        </a>
+        <a class="nav-link" data-page="features" href="features.html">
+          <span>✨</span> <span data-i18n="nav_features">New Features</span>
+          <span class="nav-badge">6</span>
+        </a>
+        <a class="nav-link" data-page="usage" href="usage.html">
+          <span>💧</span> <span data-i18n="nav_usage">Water Usage</span>
+        </a>
+        <a class="nav-link" data-page="voice" href="voice.html">
+          <span>🎙️</span> <span data-i18n="nav_voice">Voice Messenger</span>
+        </a>
+        <a class="nav-link" data-page="feedback" href="feedback.html">
+          <span>📝</span> <span data-i18n="nav_feedback">Feedback &amp; Overview</span>
+        </a>
+        <a class="nav-link" data-page="contact" href="contact.html">
+          <span>📞</span> <span data-i18n="nav_contact">Contact Us</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="farmer-mini">
+          <div class="farmer-avatar" id="sidebarAvatar">F</div>
+          <div class="farmer-meta">
+            <div class="farmer-name" id="sidebarFarmerName">Farmer</div>
+            <div class="farmer-sub" id="sidebarFarmerSub">Smart Farm</div>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-block" id="logoutBtn">
+          <span>🚪</span> <span data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="page-title" data-i18n="feat_title">New Smart Features</h1>
+            <p class="page-subtitle" data-i18n="feat_sub">Next-gen AI, solar telemetry, fertigation &amp; leak protection</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="runScanBtn">
+            <span>🤖</span> <span data-i18n="btn_run_sim">Run AI Scan</span>
+          </button>
+          <div class="lang-select-wrap">
+            <span>🌐</span>
+            <select class="lang-selector" aria-label="Language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="mr">मराठी</option>
+              <option value="ta">தமிழ்</option>
+              <option value="te">తెలుగు</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="card" id="aiBanner" style="margin-bottom: 20px; background: linear-gradient(135deg, #0f2e1e, #1c7c47); color: #ffffff;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <span class="badge" style="background: rgba(255,255,255,0.2); color: #ffffff; margin-bottom: 8px;">NEW • AgriSmart v2.5</span>
+              <h2 style="margin: 0 0 6px;">AI Precision Recommendation</h2>
+              <p id="aiRecommendationText" style="margin: 0; color: rgba(255,255,255,0.88);">
+                Based on today's 4.3 mm ET₀ and 68% tomorrow rain forecast, reduce Zone B sprinkler runtime by 20% and boost Tomato Zone A fertigation at 17:00.
+              </p>
+            </div>
+            <div style="text-align: right; min-width: 170px;">
+              <div style="font-size: 0.8rem; opacity: 0.8;">Estimated Extra Yield</div>
+              <div style="font-size: 1.7rem; font-weight: 800;">+18.5%</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-3" id="featuresGrid"></section>
+
+        <section class="card" style="margin-top: 22px;">
+          <div class="section-header">
+            <h2 class="section-title">ET₀ Smart Irrigation Calculator</h2>
+            <span class="badge badge-green">Live Agronomy Model</span>
+          </div>
+          <div class="grid-3" style="align-items: end;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="cropSelect">Crop Type</label>
+              <select id="cropSelect" class="form-control">
+                <option value="1.15">Tomato (Fruiting Stage, Kc = 1.15)</option>
+                <option value="1.05">Wheat (Mid-Season, Kc = 1.05)</option>
+                <option value="0.90">Mango Orchard (Kc = 0.90)</option>
+                <option value="1.10">Greenhouse Peppers (Kc = 1.10)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="areaInput">Field Area (Acres)</label>
+              <input id="areaInput" type="number" class="form-control" value="2.5" min="0.5" max="100" step="0.5">
+            </div>
+            <div>
+              <button class="btn btn-primary btn-block" id="calcBtn">Calculate Daily Drip Volume</button>
+            </div>
+          </div>
+          <div id="calcResult" style="margin-top: 14px; padding: 12px 14px; background: var(--bg-surface-alt); border-radius: 10px; font-weight: 600;">
+            Recommended Daily Irrigation: 4,945 Liters (~118 mins on Zone A Drip)
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (initAppShell("features")) {
+      const featureDefs = [
+        { key: "aiAdvisor", icon: "🤖", titleKey: "feat_ai_title", subKey: "feat_ai_sub", descKey: "feat_ai_desc", tag: "AI v2.5", metric: "ET₀: 4.3 mm/day" },
+        { key: "rainSkip", icon: "🌦️", titleKey: "feat_rain_title", subKey: "feat_rain_sub", descKey: "feat_rain_desc", tag: "Weather API", metric: "Next Skip: Tomorrow (68%)" },
+        { key: "voiceAssistant", icon: "🎙️", titleKey: "feat_voice_title", subKey: "feat_voice_sub", descKey: "feat_voice_desc", tag: "6 Languages", metric: "Hands-Free Control", link: "voice.html", linkLabel: "Open Voice Assistant →" },
+        { key: "leakGuard", icon: "🛡️", titleKey: "feat_leak_title", subKey: "feat_leak_sub", descKey: "feat_leak_desc", tag: "Auto Shutoff", metric: "Line Pressure: 2.4 bar" },
+        { key: "cropInsights", icon: "🌾", titleKey: "feat_crop_title", subKey: "feat_crop_sub", descKey: "feat_crop_desc", tag: "NDVI & NPK", metric: "Field NDVI: 0.79 (Healthy)" },
+        { key: "solarMppt", icon: "☀️", titleKey: "feat_solar_title", subKey: "feat_solar_sub", descKey: "feat_solar_desc", tag: "Clean Energy", metric: "Solar Yield: 4.8 kW (82%)" }
+      ];
+
+      let state = getFeaturesState();
+
+      function renderFeatures() {
+        const grid = document.getElementById("featuresGrid");
+        grid.innerHTML = "";
+        featureDefs.forEach((f) => {
+          const enabled = !!state[f.key];
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="kpi-icon">${f.icon}</div>
+                <span class="badge ${enabled ? "badge-green" : "badge-amber"}">${f.tag}</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" ${enabled ? "checked" : ""} data-key="${f.key}">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <h3 style="margin: 0 0 2px; font-size: 1.05rem;">${t(f.titleKey)}</h3>
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--brand-primary); margin-bottom: 8px;">
+              ${t(f.subKey)}
+            </div>
+            <p style="margin: 0 0 12px; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.45;">
+              ${t(f.descKey)}
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 600; color: var(--brand-primary); background: var(--bg-page); padding: 7px 10px; border-radius: 8px;">
+              <span>${f.metric} • ${enabled ? "Active" : "Paused"}</span>
+              ${f.link ? `<a href="${f.link}" style="font-weight: 700;">${f.linkLabel}</a>` : ""}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            const key = e.target.dataset.key;
+            state[key] = e.target.checked;
+            saveFeaturesState(state);
+            renderFeatures();
+            showToast(`${key} ${state[key] ? "enabled" : "paused"}`);
+          });
+        });
+      }
+
+      document.getElementById("runScanBtn").addEventListener("click", () => {
+        const recs = [
+          "AI Scan Complete: Zone B soil is drying faster on the east edge. Scheduled 25-min micro-pulse at 17:30.",
+          "AI Scan Complete: Rain-Skip confirmed for tomorrow morning — 1,420 L groundwater preserved.",
+          "AI Scan Complete: All drip lines pressurized at 2.4 bar with zero leaks detected. Solar battery 96%."
+        ];
+        const pick = recs[Math.floor(Math.random() * recs.length)];
+        document.getElementById("aiRecommendationText").textContent = pick;
+        showToast("AI Field Scan completed!");
+      });
+
+      document.getElementById("calcBtn").addEventListener("click", () => {
+        const kc = parseFloat(document.getElementById("cropSelect").value);
+        const area = Math.max(0.1, parseFloat(document.getElementById("areaInput").value) || 1);
+        const et0 = 4.3;
+        const liters = Math.round(et0 * kc * area * 400);
+        const mins = Math.round(liters / 42);
+        document.getElementById("calcResult").textContent =
+          `Recommended Daily Irrigation: ${liters.toLocaleString()} Liters (~${mins} mins at 42 L/min)`;
+      });
+
+      window.addEventListener("agrismart:langchange", renderFeatures);
+      renderFeatures();
+    }
+  </script>
+</body>
+</html>
